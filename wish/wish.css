@@ -1,0 +1,27 @@
+/* Every Day a Door, the wish page. By Janelle Ghanem (janelle.builds, github.com/ghanemja). MIT License. */
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;overflow:hidden;background:var(--wall);color:var(--ink);font-family:Lora,Georgia,serif;-webkit-tap-highlight-color:transparent}
+#stage{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%) scale(var(--k,1));width:342px;height:554px;border-radius:27px;overflow:hidden;visibility:hidden}
+#stage.wide{width:742px;height:358px}
+#stage.ready{visibility:visible}
+#stage img{position:absolute;display:block;pointer-events:none;user-select:none}
+#frame{inset:0;width:100%;height:100%;object-fit:cover}
+#open,#thing,#head{opacity:0}
+#open{transition:opacity .35s ease}
+#closed,#leaf{transition:opacity .15s ease}
+#leaf{transform-origin:0 50%;transition:transform .55s cubic-bezier(.5,0,.3,1),opacity .15s ease .4s}
+#thing,#head{transform:scale(.4);transform-origin:50% 85%;transition:transform .7s cubic-bezier(.3,1.7,.5,1) .3s,opacity .2s ease .3s}
+.opened #open,.opened #thing,.opened #head{opacity:1}
+.opened #thing,.opened #head{transform:none}
+.opened #closed{opacity:0}
+.opened #leaf{transform:scaleX(.02);opacity:0}
+button,a{font:inherit;color:inherit}
+#door{position:absolute;border:0;background:none;cursor:pointer;border-radius:60px 60px 8px 8px}
+#words{position:absolute;text-align:center;display:flex;flex-direction:column;align-items:center}
+h1{font-size:24px;line-height:1.2;font-weight:700;text-wrap:balance;min-height:58px;display:grid;place-items:center}
+#main{margin-top:12px;height:46px;min-width:190px;padding:0 26px;border:0;border-radius:23px;background:var(--ink);color:var(--wall);font-size:18px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+#more{margin-top:8px;height:32px;padding:0 12px;border:0;background:none;font-size:15px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+#main:active{transform:scale(.97)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){#stage *{transition-duration:.01s!important;transition-delay:0s!important}}
