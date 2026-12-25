@@ -5,7 +5,7 @@ const COUPON = null;   // a real offer goes here: { text: "Here's 10% off at SHO
 const LOOKS = ["sculpted", "engraved", "embroidered", "watercolor"];
 const { n, name, colors } = window.DAY, $ = id => document.getElementById(id), stage = $("stage");
 const q = new URLSearchParams(location.search), look = LOOKS[q.get("look")] ? +q.get("look") : 0, sending = q.has("send");
-const art = `../../${LOOKS[look]}/${String(n).padStart(2, "0")}/`, happy = `Happy ${name}!`;
+const art = `../../${LOOKS[look]}/${String(n).padStart(2, "0")}/`, happy = window.DAY.greet ?? `Happy ${name}!`;
 document.documentElement.style.setProperty("--wall", colors[look][0]);
 document.documentElement.style.setProperty("--ink", colors[look][1]);
 
@@ -27,7 +27,7 @@ if (n === 7) $("head").src = art + "head.png"; else $("head").remove();
 
 function show() {
   const opened = stage.classList.contains("opened");
-  $("title").textContent = sending ? `Wish someone a happy ${name}` : opened ? happy : "Someone sent you a door";
+  $("title").textContent = sending ? window.DAY.ask ?? `Wish someone a happy ${name}` : opened ? happy : "Someone sent you a door";
   $("main").textContent = sending ? "Send it" : opened ? "Get the widget" : "Open it";
   $("more").textContent = sending ? "" : "Send it to someone";
   $("more").hidden = sending || !opened;

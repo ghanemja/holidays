@@ -4,7 +4,7 @@ The art for Every Day a Door, an iPhone widget that opens a new door for each da
 
 By Janelle Ghanem ([janelle.builds](https://github.com/ghanemja)).
 
-Each look has its own folder: `sculpted`, `engraved`, `embroidered` and `watercolor`. Inside, `01` to `07` are the days, January 1 to 7.
+Each look has its own folder: `sculpted`, `engraved`, `embroidered` and `watercolor`. Inside, `01` to `07` are January 1 to 7. Every other day has its month and day as its name, so `1225` is December 25.
 
 | File | What it is |
 |---|---|
