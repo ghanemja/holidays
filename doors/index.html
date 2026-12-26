@@ -89,16 +89,16 @@ const store={get(k,f){try{return JSON.parse(localStorage.getItem("door-"+k))??f}
 let look=LOOKS.indexOf(store.get("look","embroidered"));if(look<0)look=2;
 const opens=new Set(store.get("opens",[]).filter(id=>days.some(d=>d.id===id)));
 let at=Math.max(0,days.findIndex(d=>"#door-"+d.id===location.hash)),far=false,poke=0,G,ticket=0;
-const src=d=>`art/${"sgew"[look]}${d.i>>2}.webp`,inkOf=d=>look===1?"#1F2A44":d.ink;
+const src=(d,l=look)=>`art/${"sgew"[l]}-${d.art}.webp`,inkOf=d=>look===1?"#1F2A44":d.ink;
 
 const tiles=days.map((d,i)=>{const b=document.createElement("button"),o=document.createElement("i");b.className="t";b.append(o);
   const pos=`${d.i%10/9*100}% ${Math.floor(d.i/10)/9*100}%`;b.style.backgroundPosition=o.style.backgroundPosition=pos;
   b.onclick=()=>{at=i;opens.add(d.id);save();mark();show(true);zoom(false)};world.append(b);return b});
 
-// one picture holds all the parts of four doors, two by two: [element, x, y, w, h on the page, x, y, w, h in the picture]
+// one picture holds all the parts of a door: [element, x, y, w, h on the page, x, y, w, h in the picture]
 const CX=185,SILL=279,U=178,box=[CX-U,SILL-1.4*U,1.72*U,1.6*U];
 const PARTS=[["frame",0,0,342,358,560,521,684,716],["open",...box,0,0,560,521],["closed",...box,560,0,560,521],["leaf",CX-.38*U,SILL-1.165*U,.76*U,1.165*U,0,1042,247,379],["thing",...box,0,521,560,521],["head",CX-.31*U,SILL-.92*U,.72*U,.72*U,247,1042,235,235]];
-for(const[id,x,y,w,h,sx,sy,sw,sh]of PARTS)$(id).style.cssText=`left:${x}px;top:${y}px;width:${w}px;height:${h}px;background-size:${2488*w/sw}px ${2842*h/sh}px`;
+for(const[id,x,y,w,h,sx,sy,sw,sh]of PARTS)$(id).style.cssText=`left:${x}px;top:${y}px;width:${w}px;height:${h}px;background-size:${1244*w/sw}px ${1421*h/sh}px;background-position:${-sx*w/sw}px ${-sy*h/sh}px`;
 
 const load=url=>{const im=new Image();im.src=url;return im.decode().catch(()=>{})};
 function fit(){
@@ -140,15 +140,22 @@ async function show(still){ // the day in front
   $("knob").setAttribute("aria-label",up?"Play with it":"Open the door");
   paint();try{history.replaceState(null,"","#door-"+d.id)}catch{}
   const url=src(d);
-  if(hero.dataset.of!==look+d.id){hero.classList.remove("ready");await load(url);if(mine!==ticket)return;hero.dataset.of=look+d.id;const ax=(d.i&1)*1244,ay=(d.i>>1&1)*1421;for(const[id,,,w,h,sx,sy,sw,sh]of PARTS){const st=$(id).style;st.backgroundPosition=`${-(sx+ax)*w/sw}px ${-(sy+ay)*h/sh}px`;st.backgroundImage=id==="head"&&d.art!=="07"?"none":`url(${url})`}requestAnimationFrame(()=>hero.classList.add("ready"))}
+  if(hero.dataset.of!==look+d.id){hero.classList.remove("ready");await load(url);if(mine!==ticket)return;hero.dataset.of=look+d.id;for(const[id]of PARTS)$(id).style.backgroundImage=id==="head"&&d.art!=="07"?"none":`url(${url})`;requestAnimationFrame(()=>hero.classList.add("ready"))}
   if(still)setTimeout(()=>hero.classList.remove("still"),60);
-  for(const n of[1,-1])load(src(days[(at+n+days.length)%days.length]));
+  // next, the other looks of this door and the doors beside it, so that a tap on any of them shows at once
+  for(const n of[1,2,3])await load(src(d,(look+n)%4));
+  if(mine===ticket)for(const n of[1,-1])load(src(days[(at+n+days.length)%days.length]));
 }
 function openDoor(){const d=days[at];opens.add(d.id);save();show();mark()}
-function zoom(out){far=out;for(const b of tiles)b.firstChild.style.transitionDelay="";body.classList.toggle("far",out);body.classList.toggle("near",!out);place(true);paint();mark()}
+function zoom(out){far=out;if(out)sheets((look+1)%4).forEach(load);for(const b of tiles)b.firstChild.style.transitionDelay="";body.classList.toggle("far",out);body.classList.toggle("near",!out);place(true);paint();mark()}
 function step(n){at=(at+n+days.length)%days.length;mark();place(false);show(true)}
-function atlas(){for(const b of tiles){b.style.backgroundImage=`url(art/${"sgew"[look]}-closed.webp)`;b.firstChild.style.backgroundImage=`url(art/${"sgew"[look]}-open.webp)`}}
-async function brush(){const l=look=(look+1)%4;paint();save();await Promise.all([load(`art/${"sgew"[l]}-closed.webp`),load(`art/${"sgew"[l]}-open.webp`)]);if(l===look){atlas();show(true)}}
+// the wall: two pictures for each look
+const sheets=l=>[`art/${"sgew"[l]}-closed.webp`,`art/${"sgew"[l]}-open.webp`];
+async function atlas(){const l=look,[shut,open]=sheets(l);await Promise.all([load(shut),load(open)]);if(l!==look)return;
+  for(const b of tiles){b.style.backgroundImage=`url(${shut})`;b.firstChild.style.backgroundImage=`url(${open})`}
+  if(far)sheets((l+1)%4).forEach(load)}
+async function brush(){const l=look=(look+1)%4;$("lookname").textContent=$("look2").textContent=NAMES[l];save();const url=src(days[at]);await load(url);if(l!==look)return;
+  hero.classList.add("still");hero.dataset.of=look+days[at].id;for(const[id]of PARTS)$(id).style.backgroundImage=id==="head"&&days[at].art!=="07"?"none":`url(${url})`;show(true);atlas()}
 // matte paper confetti, thrown up from the button
 let paper=[],flying=0;
 function pop(from){if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
@@ -170,7 +177,7 @@ $("wave").onclick=()=>{const fill=opens.size<days.length,[cx,cy]=G.slots[at];
 addEventListener("keydown",e=>{if(e.altKey||e.ctrlKey||e.metaKey)return;if(e.key==="Escape")zoom(!far);else if(!far&&e.key==="ArrowRight")step(1);else if(!far&&e.key==="ArrowLeft")step(-1)});
 addEventListener("resize",fit);
 addEventListener("hashchange",()=>{const i=days.findIndex(d=>"#door-"+d.id===location.hash);if(i>=0&&i!==at){at=i;mark();show(true);far?zoom(false):place(false)}});
-atlas();fit();mark();show(true);
+fit();mark();show(true);atlas();
 }
 </script>
 <script type="module" src="tag.js"></script>
