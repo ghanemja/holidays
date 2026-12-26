@@ -1,4 +1,4 @@
-/* Every Day a Door, the wish page. By Janelle Ghanem (janelle.builds, github.com/ghanemja). MIT License. */
+/* National What Day? the wish page. By Janelle Ghanem (janelle.builds, github.com/ghanemja). MIT License. */
 *{box-sizing:border-box;margin:0}
 html,body{height:100%;overflow:hidden;background:var(--wall);color:var(--ink);font-family:Lora,Georgia,serif;-webkit-tap-highlight-color:transparent}
 #stage{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%) scale(var(--k,1));width:342px;height:554px;border-radius:27px;overflow:hidden;visibility:hidden}

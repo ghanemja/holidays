@@ -1,6 +1,6 @@
-# Every Day a Door
+# National What Day?
 
-The art for Every Day a Door, an iPhone widget that opens a new door for each day's holiday.
+The art for National What Day?, an iPhone widget that opens a new door for each day's holiday.
 
 By Janelle Ghanem ([janelle.builds](https://github.com/ghanemja)).
 

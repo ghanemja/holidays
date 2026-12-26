@@ -1,6 +1,6 @@
-// Every Day a Door, the wish page. By Janelle Ghanem (janelle.builds, github.com/ghanemja). MIT License.
+// National What Day? the wish page. By Janelle Ghanem (janelle.builds, github.com/ghanemja). MIT License.
 // From the widget (?send=1) it sends a wish. From a friend's message it is a door to open.
-const WIDGET = "https://claude.ai/artifact/HBbMjRHeeCLY4gcPaUowuL";   // the widget itself. It must be shared for others to open it.
+const MORE = "https://ghanemja.github.io/holidays/doors/";   // every door, on one page. Change it to the App Store link once the app is out.
 const COUPON = null;   // a real offer goes here: { text: "Here's 10% off at SHOP from Janelle, code CODE." }
 const LOOKS = ["sculpted", "engraved", "embroidered", "watercolor"];
 const { n, name, colors } = window.DAY, $ = id => document.getElementById(id), stage = $("stage");
@@ -28,7 +28,7 @@ if (n === 7) $("head").src = art + "head.png"; else $("head").remove();
 function show() {
   const opened = stage.classList.contains("opened");
   $("title").textContent = sending ? window.DAY.ask ?? `Wish someone a happy ${name}` : opened ? happy : "Someone sent you a door";
-  $("main").textContent = sending ? "Send it" : opened ? "Get the widget" : "Open it";
+  $("main").textContent = sending ? "Send it" : opened ? "See more doors" : "Open it";
   $("more").textContent = sending ? "" : "Send it to someone";
   $("more").hidden = sending || !opened;
   $("door").setAttribute("aria-label", opened ? name : "Open the door");
@@ -36,12 +36,12 @@ function show() {
 const open = () => { stage.classList.add("opened"); show(); };
 async function send() {
   const url = new URL(location.pathname + "?look=" + look, location.origin).href;
-  const text = [`${happy} I left you a little surprise behind this door.`, COUPON?.text, "You can get the widget there too, for a new door every day."].filter(Boolean).join(" ");
+  const text = [`${happy} I left you a little surprise behind this door.`, COUPON?.text, "There's a new door every day."].filter(Boolean).join(" ");
   if (navigator.share) { try { await navigator.share({ text, url }); } catch (e) { if (e.name !== "AbortError") location.href = "sms:?&body=" + encodeURIComponent(text + " " + url); } return; }
   try { await navigator.clipboard.writeText(text + " " + url); $(sending ? "main" : "more").textContent = "Copied, now paste it"; } catch { location.href = "sms:?&body=" + encodeURIComponent(text + " " + url); }
 }
 $("door").onclick = open;
-$("main").onclick = () => sending ? send() : stage.classList.contains("opened") ? (location.href = WIDGET) : open();
+$("main").onclick = () => sending ? send() : stage.classList.contains("opened") ? (location.href = MORE) : open();
 $("more").onclick = send;
 addEventListener("resize", fit);
 fit(); if (sending) stage.classList.add("opened"); show(); stage.classList.add("ready");

@@ -1,4 +1,4 @@
-/*! Every Day a Door. Copyright (c) 2026 Janelle Ghanem (janelle.builds)
+/*! National What Day? Copyright (c) 2026 Janelle Ghanem (janelle.builds)
  *  https://www.instagram.com/janelle.builds/ | https://www.linkedin.com/in/janelle-ghanem/ | https://github.com/ghanemja
  *  SPDX-License-Identifier: MIT. Keep this notice in copies. Full text: LICENSE */
 /* janelle-follow: creator credit chip (self-contained, Shadow DOM) */
