@@ -33,6 +33,14 @@ struct MainView: View {
         .animation(still ? nil : .easeInOut(duration: 0.35), value: at)
         .sheet(item: $wish) { WishSheet(day: $0, look: look) }
         .onOpenURL(perform: follow)
+        #if DEBUG
+        .task {   // for the build test: SCREEN=wall/0113 opens that screen, with POP=1 every door opens too
+            let test = ProcessInfo.processInfo.environment
+            if let screen = test["SCREEN"], let url = URL(string: "nationalwhatday://\(screen)") { follow(url) }
+            if test["OPEN"] != nil { open(days) }
+            if test["POP"] != nil { try? await Task.sleep(for: .seconds(3)); wave() }
+        }
+        #endif
         .onChange(of: phase) { _, now in if now == .active { refresh(); arrive() } }   // the widget may have changed things
         .onReceive(NotificationCenter.default.publisher(for: Store.wentPending)) { _ in arrive() }
     }
@@ -79,7 +87,7 @@ struct MainView: View {
     }
     private func tool(_ icon: String, _ label: String, _ action: @escaping () -> Void) -> some View {
         Button(action: action) {
-            VStack(spacing: 4) { Image(systemName: icon).font(.title3); Text(label).font(.footnote.weight(.semibold)).lineLimit(1).fixedSize() }
+            VStack(spacing: 4) { Image(systemName: icon).font(.title3).frame(height: 24); Text(label).font(.footnote.weight(.semibold)).lineLimit(1).fixedSize() }
                 .frame(minWidth: 72, minHeight: 50).contentShape(.rect)
         }
     }

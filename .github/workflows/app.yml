@@ -23,13 +23,12 @@ jobs:
           xcrun simctl status_bar "$id" override --time 9:41 --batteryState charged --batteryLevel 100
           xcrun simctl install "$id" build/Build/Products/Debug-iphonesimulator/NationalWhatDay.app
           mkdir shots
-          xcrun simctl launch "$id" builds.janelle.nationalwhatday; sleep 12
-          xcrun simctl io "$id" screenshot shots/1-today.png
-          for link in door/0113 wall/0113 wish/0113; do
-            xcrun simctl openurl "$id" "nationalwhatday://$link"; sleep 6
-            xcrun simctl io "$id" screenshot "shots/2-${link%%/*}.png"
-          done
-          xcrun simctl spawn "$id" launchctl list | grep -c nationalwhatday
+          app=builds.janelle.nationalwhatday
+          shot() { sleep "$2"; xcrun simctl io "$id" screenshot "shots/$1.png"; xcrun simctl terminate "$id" $app; }
+          xcrun simctl launch "$id" $app; shot 1-today 12
+          SIMCTL_CHILD_SCREEN=wall/0113 SIMCTL_CHILD_POP=1 xcrun simctl launch "$id" $app; shot 2-confetti 4
+          SIMCTL_CHILD_SCREEN=door/0113 xcrun simctl launch "$id" $app; shot 3-open 5
+          SIMCTL_CHILD_SCREEN=wish/0113 xcrun simctl launch "$id" $app; shot 4-wish 6
       - uses: actions/upload-artifact@v4
         with:
           name: screenshots
