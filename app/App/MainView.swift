@@ -16,6 +16,7 @@ struct MainView: View {
     @State private var far = false
     @State private var wish: Day?
     @State private var popped: Date?
+    @State private var settled = Date.distantPast
 
     private var ink: Color { far || days.isEmpty ? Color(hex: "2F4430") : days[at].inkColor(look) }
     private var wall: Color { far || days.isEmpty ? Color(hex: "EFE9DC") : days[at].wall(look) }
@@ -57,7 +58,9 @@ struct MainView: View {
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
-    private var isOpen: Bool { Store.isOpen(days[at]) && !opened.isEmpty }
+    /// Asks what this view remembers, not the store, so that the view draws again when a door opens.
+    private func isOpen(_ day: Day) -> Bool { opened.contains(Store.key(day)) }
+    private var isOpen: Bool { isOpen(days[at]) }
     private var words: some View {
         let day = days[at]
         return VStack(spacing: 6) {
@@ -109,7 +112,7 @@ struct MainView: View {
                     HStack(spacing: gap) {
                         ForEach(row * columns..<min((row + 1) * columns, days.count), id: \.self) { i in
                             Button { at = i; open([days[i]]); zoom(false) } label: {
-                                WallTile(day: days[i], look: look, open: Store.isOpen(days[i]) && !opened.isEmpty, delay: still ? 0 : Double(i) * 0.012)
+                                WallTile(day: days[i], look: look, open: isOpen(days[i]), delay: still ? 0 : Double(i) * 0.012)
                                     .frame(width: side, height: side * 358 / 342).clipShape(.rect(cornerRadius: side * 27 / 342))
                             }
                             .matchedGeometryEffect(id: days[i].id, in: space)
@@ -139,13 +142,19 @@ struct MainView: View {
     }
 
     // MARK: what the controls do
-    private var allOpen: Bool { !opened.isEmpty && days.allSatisfy(Store.isOpen) }
+    private var allOpen: Bool { days.allSatisfy(isOpen) }
     private func tap() { if isOpen { poke = poke % 2 + 1 } else { open([days[at]]) } }
     private func open(_ list: [Day]) { Store.open(list); save() }
     private func step(_ by: Int) { at = (at + by + days.count) % days.count; poke = 0 }
     private func changeLook() { look = look.next; Store.look = look; save() }
     private func wave() { if allOpen { Store.closeAll() } else { Store.open(days); if !still { popped = .now } }; save() }
-    private func zoom(_ out: Bool) { poke = 0; withAnimation(still ? nil : .smooth(duration: 0.7)) { far = out } }
+    /// A tap while the last zoom is still moving waits for it to land.
+    private func zoom(_ out: Bool) {
+        poke = 0
+        let wait = max(0, settled.timeIntervalSinceNow)
+        settled = .now.addingTimeInterval(wait + (still ? 0 : 0.75))
+        DispatchQueue.main.asyncAfter(deadline: .now() + wait) { withAnimation(still ? nil : .smooth(duration: 0.7)) { far = out } }
+    }
     private func save() { opened = Store.opened; WidgetCenter.shared.reloadAllTimelines() }
     private func refresh() {
         let front = days.indices.contains(at) ? days[at].id : nil, wasToday = at == 0

@@ -8,7 +8,7 @@ enum Store {
     private static let box = UserDefaults(suiteName: group) ?? .standard
 
     /// An opened door stays open for that year only, so it is new again next year.
-    private static func key(_ day: Day) -> String { "\(Calendar.gregorian.component(.year, from: day.next()))-\(day.id)" }
+    static func key(_ day: Day) -> String { "\(Calendar.gregorian.component(.year, from: day.next()))-\(day.id)" }
     static var opened: Set<String> {
         get { Set(box.stringArray(forKey: "opened") ?? []) }
         set { box.set(Array(newValue), forKey: "opened") }
