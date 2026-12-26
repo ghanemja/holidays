@@ -15,4 +15,22 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: xcodebuild -version
-      - run: xcodebuild -project NationalWhatDay.xcodeproj -scheme NationalWhatDay -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build 2>&1 | tee build.log | grep -E "error|warning|BUILD" ; tail -40 build.log; grep -q "BUILD SUCCEEDED" build.log
+      - run: xcodebuild -project NationalWhatDay.xcodeproj -scheme NationalWhatDay -destination 'generic/platform=iOS Simulator' -derivedDataPath build CODE_SIGNING_ALLOWED=NO build 2>&1 | tee build.log | grep -E "error|warning|BUILD" ; tail -40 build.log; grep -q "BUILD SUCCEEDED" build.log
+      - name: Run it in the simulator and take pictures
+        run: |
+          id=$(xcrun simctl list devices available | grep -E "iPhone 17 Pro Max|iPhone 16 Pro Max" | head -1 | grep -oE "[0-9A-F-]{36}")
+          xcrun simctl boot "$id"; xcrun simctl bootstatus "$id" -b > /dev/null
+          xcrun simctl status_bar "$id" override --time 9:41 --batteryState charged --batteryLevel 100
+          xcrun simctl install "$id" build/Build/Products/Debug-iphonesimulator/NationalWhatDay.app
+          mkdir shots
+          xcrun simctl launch "$id" builds.janelle.nationalwhatday; sleep 12
+          xcrun simctl io "$id" screenshot shots/1-today.png
+          for link in door/0113 wall/0113 wish/0113; do
+            xcrun simctl openurl "$id" "nationalwhatday://$link"; sleep 6
+            xcrun simctl io "$id" screenshot "shots/2-${link%%/*}.png"
+          done
+          xcrun simctl spawn "$id" launchctl list | grep -c nationalwhatday
+      - uses: actions/upload-artifact@v4
+        with:
+          name: screenshots
+          path: app/shots
