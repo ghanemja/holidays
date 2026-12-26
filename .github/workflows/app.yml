@@ -1,0 +1,18 @@
+# Builds the app and the widget on a Mac, unsigned, to catch mistakes. By Janelle Ghanem (janelle.builds, github.com/ghanemja). MIT License.
+name: Build the app
+on:
+  push:
+    paths: ["app/**", ".github/workflows/app.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: macos-26
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v4
+      - run: xcodebuild -version
+      - run: xcodebuild -project NationalWhatDay.xcodeproj -scheme NationalWhatDay -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build 2>&1 | tee build.log | grep -E "error|warning|BUILD" ; tail -40 build.log; grep -q "BUILD SUCCEEDED" build.log

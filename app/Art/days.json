@@ -1,0 +1,1360 @@
+[
+{
+"id": "1225",
+"art": "1225",
+"name": "Christmas Day",
+"short": "Christmas Day",
+"near": "christmas lights",
+"walls": [
+"F9F1DC",
+"FBF6EA",
+"F6F1DC",
+"F2ECD8"
+],
+"ink": "2F4430"
+},
+{
+"id": "1226",
+"art": "1226",
+"name": "Candy Cane Day",
+"short": "Candy Cane Day",
+"near": "candy shop",
+"walls": [
+"FFF0EA",
+"FBF6EA",
+"F6F0E3",
+"FBEAE2"
+],
+"ink": "5A2430"
+},
+{
+"id": "1227",
+"art": "1227",
+"name": "Fruitcake Day",
+"short": "Fruitcake Day",
+"near": "bakery",
+"walls": [
+"FFEED2",
+"FBF6EA",
+"F6EFD7",
+"F8EAD2"
+],
+"ink": "4A2A18"
+},
+{
+"id": "1228",
+"art": "1228",
+"name": "Card Playing Day",
+"short": "Card Playing Day",
+"near": "game cafe",
+"walls": [
+"F4F7E8",
+"FBF6EA",
+"F6F4E2",
+"EEF0E2"
+],
+"ink": "2B3340"
+},
+{
+"id": "1229",
+"art": "1229",
+"name": "Tick Tock Day",
+"short": "Tick Tock Day",
+"near": "clock tower",
+"walls": [
+"FFF1CE",
+"FBF6EA",
+"F6F1D5",
+"FBECCD"
+],
+"ink": "24454D"
+},
+{
+"id": "1230",
+"art": "1230",
+"name": "Bacon Day",
+"short": "Bacon Day",
+"near": "breakfast",
+"walls": [
+"FFEFDD",
+"FBF6EA",
+"F6F0DD",
+"FAEAD8"
+],
+"ink": "55261A"
+},
+{
+"id": "1231",
+"art": "1231",
+"name": "New Year's Eve",
+"short": "New Year's Eve",
+"near": "fireworks",
+"walls": [
+"F3EDF6",
+"FBF6EA",
+"F6EFE9",
+"ECE6EC"
+],
+"ink": "2E2A55"
+},
+{
+"id": "0101",
+"art": "01",
+"name": "New Year's Day",
+"short": "New Year's Day",
+"near": "brunch",
+"walls": [
+"FFEBE1",
+"FBF6EA",
+"F6EEDF",
+"FBE6DC"
+],
+"ink": "5A2430"
+},
+{
+"id": "0102",
+"art": "02",
+"name": "Cream Puff Day",
+"short": "Cream Puff Day",
+"near": "cream puffs",
+"walls": [
+"EDF3E3",
+"FBF6EA",
+"F4F2E0",
+"E9EEDF"
+],
+"ink": "2C4A40"
+},
+{
+"id": "0103",
+"art": "03",
+"name": "Chocolate Covered Cherry Day",
+"short": "Choc Cherry Day",
+"near": "chocolate shop",
+"walls": [
+"FFF0D0",
+"FBF6EA",
+"F6F0D6",
+"FBECD0"
+],
+"ink": "4A2A18"
+},
+{
+"id": "0104",
+"art": "04",
+"name": "Spaghetti Day",
+"short": "Spaghetti Day",
+"near": "spaghetti",
+"walls": [
+"F4F3D9",
+"FBF6EA",
+"F6F2DA",
+"EFEFD7"
+],
+"ink": "3A4322"
+},
+{
+"id": "0105",
+"art": "05",
+"name": "Bird Day",
+"short": "Bird Day",
+"near": "bird sanctuary",
+"walls": [
+"EDF5F2",
+"FBF6EA",
+"F4F3E7",
+"E7EEEA"
+],
+"ink": "4A3020"
+},
+{
+"id": "0106",
+"art": "06",
+"name": "Shortbread Day",
+"short": "Shortbread Day",
+"near": "bakery",
+"walls": [
+"FFEBDC",
+"FBF6EA",
+"F6EEDC",
+"F9E6D7"
+],
+"ink": "4A2024"
+},
+{
+"id": "0107",
+"art": "07",
+"name": "Bobblehead Day",
+"short": "Bobblehead Day",
+"near": "toy store",
+"walls": [
+"EEEEF6",
+"FBF6EA",
+"F5F0E9",
+"E9EAED"
+],
+"ink": "26335A"
+},
+{
+"id": "0108",
+"art": "0108",
+"name": "Bubble Bath Day",
+"short": "Bubble Bath Day",
+"near": "bath shop",
+"walls": [
+"F3FBF7",
+"FBF6EA",
+"F6F6EA",
+"ECF2ED"
+],
+"ink": "223E47"
+},
+{
+"id": "0109",
+"art": "0109",
+"name": "Static Electricity Day",
+"short": "Static Electricity Day",
+"near": "science museum",
+"walls": [
+"F6F1F8",
+"FBF6EA",
+"F6F1EB",
+"EEEAEE"
+],
+"ink": "363565"
+},
+{
+"id": "0110",
+"art": "0110",
+"name": "Houseplant Day",
+"short": "Houseplant Day",
+"near": "plant shop",
+"walls": [
+"FEF8E6",
+"FBF6EA",
+"F6F4E1",
+"F5F0DF"
+],
+"ink": "563221"
+},
+{
+"id": "0111",
+"art": "0111",
+"name": "Splash in a Puddle Day",
+"short": "Splash in a Puddle Day",
+"near": "puddles",
+"walls": [
+"F1F7F8",
+"FBF6EA",
+"F6F4EB",
+"ECF0EF"
+],
+"ink": "4A360F"
+},
+{
+"id": "0112",
+"art": "0112",
+"name": "Marzipan Day",
+"short": "Marzipan Day",
+"near": "marzipan",
+"walls": [
+"FFF5EB",
+"FBF6EA",
+"F6F3E4",
+"FAEDE2"
+],
+"ink": "323F23"
+},
+{
+"id": "0113",
+"art": "0113",
+"name": "Rubber Ducky Day",
+"short": "Rubber Ducky Day",
+"near": "toy store",
+"walls": [
+"F0FBFB",
+"FBF6EA",
+"F6F6EC",
+"E9F2F0"
+],
+"ink": "543216"
+},
+{
+"id": "0114",
+"art": "0114",
+"name": "Dress Up Your Pet Day",
+"short": "Dress Up Your Pet Day",
+"near": "pet store",
+"walls": [
+"FFF3F6",
+"FBF6EA",
+"F6F2EA",
+"F5ECEC"
+],
+"ink": "45345A"
+},
+{
+"id": "0115",
+"art": "0115",
+"name": "Bagel Day",
+"short": "Bagel Day",
+"near": "bagels",
+"walls": [
+"FFF6DF",
+"FBF6EA",
+"F6F3DE",
+"F9EED8"
+],
+"ink": "263D46"
+},
+{
+"id": "0116",
+"art": "0116",
+"name": "Do Nothing Day",
+"short": "Do Nothing Day",
+"near": "cozy cafe",
+"walls": [
+"F9F3E8",
+"FBF6EA",
+"F6F2E2",
+"F1EDE1"
+],
+"ink": "2F3E3A"
+},
+{
+"id": "0117",
+"art": "0117",
+"name": "Hot Buttered Rum Day",
+"short": "Hot Buttered Rum Day",
+"near": "cocktail bar",
+"walls": [
+"FFF1DD",
+"FBF6EA",
+"F6F1DC",
+"F9EBD8"
+],
+"ink": "5C2F20"
+},
+{
+"id": "0118",
+"art": "0118",
+"name": "Thesaurus Day",
+"short": "Thesaurus Day",
+"near": "bookstore",
+"walls": [
+"FFF5E3",
+"FBF6EA",
+"F6F3E0",
+"F6EEDE"
+],
+"ink": "283C50"
+},
+{
+"id": "0119",
+"art": "0119",
+"name": "Popcorn Day",
+"short": "Popcorn Day",
+"near": "movie theater",
+"walls": [
+"FFF2E5",
+"FBF6EA",
+"F6F1E1",
+"FBECDF"
+],
+"ink": "682123"
+},
+{
+"id": "0120",
+"art": "0120",
+"name": "Cheese Lover's Day",
+"short": "Cheese Lover's Day",
+"near": "cheese shop",
+"walls": [
+"FFF8E1",
+"FBF6EA",
+"F6F4DF",
+"F7F0DB"
+],
+"ink": "324024"
+},
+{
+"id": "0121",
+"art": "0121",
+"name": "Squirrel Day",
+"short": "Squirrel Day",
+"near": "park",
+"walls": [
+"FFF5E1",
+"FBF6EA",
+"F6F3DF",
+"F7EDDA"
+],
+"ink": "2F3F26"
+},
+{
+"id": "0122",
+"art": "0122",
+"name": "Polka Dot Day",
+"short": "Polka Dot Day",
+"near": "vintage shop",
+"walls": [
+"FAFCF6",
+"FBF6EA",
+"F6F6E9",
+"F0F3EB"
+],
+"ink": "63252E"
+},
+{
+"id": "0123",
+"art": "0123",
+"name": "Pie Day",
+"short": "Pie Day",
+"near": "pie shop",
+"walls": [
+"FFF3E3",
+"FBF6EA",
+"F6F2E0",
+"FBECDC"
+],
+"ink": "64252A"
+},
+{
+"id": "0124",
+"art": "0124",
+"name": "Compliment Day",
+"short": "Compliment Day",
+"near": "flowers",
+"walls": [
+"FFF4EC",
+"FBF6EA",
+"F6F2E5",
+"FBECE4"
+],
+"ink": "283D4B"
+},
+{
+"id": "0125",
+"art": "0125",
+"name": "Opposite Day",
+"short": "Opposite Day",
+"near": "crossroads",
+"walls": [
+"F8F7F4",
+"FBF6EA",
+"F6F4E8",
+"F1F0EB"
+],
+"ink": "333B49"
+},
+{
+"id": "0126",
+"art": "0126",
+"name": "Peanut Brittle Day",
+"short": "Peanut Brittle Day",
+"near": "candy shop",
+"walls": [
+"FFF5DD",
+"FBF6EA",
+"F6F3DD",
+"FBEED9"
+],
+"ink": "57331A"
+},
+{
+"id": "0127",
+"art": "0127",
+"name": "Chocolate Cake Day",
+"short": "Chocolate Cake Day",
+"near": "cake shop",
+"walls": [
+"FFF0E3",
+"FBF6EA",
+"F6F1E0",
+"F9EADD"
+],
+"ink": "5F282D"
+},
+{
+"id": "0128",
+"art": "0128",
+"name": "Kazoo Day",
+"short": "Kazoo Day",
+"near": "music store",
+"walls": [
+"F5FBF1",
+"FBF6EA",
+"F6F6E7",
+"EDF2E8"
+],
+"ink": "5F2A21"
+},
+{
+"id": "0129",
+"art": "0129",
+"name": "Puzzle Day",
+"short": "Puzzle Day",
+"near": "board games",
+"walls": [
+"F9F7FA",
+"FBF6EA",
+"F6F4EC",
+"F1EFEF"
+],
+"ink": "363862"
+},
+{
+"id": "0130",
+"art": "0130",
+"name": "Croissant Day",
+"short": "Croissant Day",
+"near": "croissants",
+"walls": [
+"FFF7E4",
+"FBF6EA",
+"F6F4E0",
+"F9EFDD"
+],
+"ink": "253E51"
+},
+{
+"id": "0131",
+"art": "0131",
+"name": "Hot Chocolate Day",
+"short": "Hot Chocolate Day",
+"near": "hot chocolate",
+"walls": [
+"FFF3EC",
+"FBF6EA",
+"F6F2E5",
+"F5ECE4"
+],
+"ink": "5E2A31"
+},
+{
+"id": "0201",
+"art": "0201",
+"name": "Dark Chocolate Day",
+"short": "Dark Chocolate Day",
+"near": "chocolate shop",
+"walls": [
+"FFF1E5",
+"FBF6EA",
+"F6F1E1",
+"F6EBDF"
+],
+"ink": "592B3B"
+},
+{
+"id": "0202",
+"art": "0202",
+"name": "Groundhog Day",
+"short": "Groundhog Day",
+"near": "nature center",
+"walls": [
+"F9FBE8",
+"FBF6EA",
+"F6F6E2",
+"F0F2E0"
+],
+"ink": "4B3524"
+},
+{
+"id": "0203",
+"art": "0203",
+"name": "Carrot Cake Day",
+"short": "Carrot Cake Day",
+"near": "bakery",
+"walls": [
+"FFF7E4",
+"FBF6EA",
+"F6F4E0",
+"FBEFDD"
+],
+"ink": "2B4127"
+},
+{
+"id": "0204",
+"art": "0204",
+"name": "Thank a Mail Carrier Day",
+"short": "Thank a Mail Carrier Day",
+"near": "post office",
+"walls": [
+"F6F9FA",
+"FBF6EA",
+"F6F5EC",
+"EEF0EF"
+],
+"ink": "1E3C62"
+},
+{
+"id": "0205",
+"art": "0205",
+"name": "Bubble Gum Day",
+"short": "Bubble Gum Day",
+"near": "candy shop",
+"walls": [
+"FFF3F4",
+"FBF6EA",
+"F6F2E8",
+"FBECEA"
+],
+"ink": "1F4042"
+},
+{
+"id": "0206",
+"art": "0206",
+"name": "Ice Cream for Breakfast Day",
+"short": "Ice Cream for Breakfast",
+"near": "ice cream",
+"walls": [
+"F6FCF4",
+"FBF6EA",
+"F6F6E8",
+"EDF3E9"
+],
+"ink": "572D35"
+},
+{
+"id": "0207",
+"art": "0207",
+"name": "Send a Card Day",
+"short": "Send a Card Day",
+"near": "card shop",
+"walls": [
+"FFF7EC",
+"FBF6EA",
+"F6F4E5",
+"F9EFE4"
+],
+"ink": "5E2933"
+},
+{
+"id": "0208",
+"art": "0208",
+"name": "Kite Flying Day",
+"short": "Kite Flying Day",
+"near": "kites",
+"walls": [
+"EEF8FC",
+"FBF6EA",
+"F5F4ED",
+"E6EFF1"
+],
+"ink": "1E3E57"
+},
+{
+"id": "0209",
+"art": "0209",
+"name": "Pizza Day",
+"short": "Pizza Day",
+"near": "pizza",
+"walls": [
+"FFF6E1",
+"FBF6EA",
+"F6F3DF",
+"FBEEDB"
+],
+"ink": "244029"
+},
+{
+"id": "0210",
+"art": "0210",
+"name": "Umbrella Day",
+"short": "Umbrella Day",
+"near": "umbrellas",
+"walls": [
+"F3F6F7",
+"FBF6EA",
+"F6F3EA",
+"EDEFEE"
+],
+"ink": "632529"
+},
+{
+"id": "0211",
+"art": "0211",
+"name": "Make a Friend Day",
+"short": "Make a Friend Day",
+"near": "friends",
+"walls": [
+"FFF8E6",
+"FBF6EA",
+"F6F4E1",
+"F7F0DF"
+],
+"ink": "1D4144"
+},
+{
+"id": "0212",
+"art": "0212",
+"name": "Plum Pudding Day",
+"short": "Plum Pudding Day",
+"near": "pudding",
+"walls": [
+"FCF3E5",
+"FBF6EA",
+"F6F2E1",
+"F4EDDF"
+],
+"ink": "66222D"
+},
+{
+"id": "0213",
+"art": "0213",
+"name": "Tortellini Day",
+"short": "Tortellini Day",
+"near": "pasta",
+"walls": [
+"FFF8E3",
+"FBF6EA",
+"F6F4E0",
+"F8EFDB"
+],
+"ink": "2F3F29"
+},
+{
+"id": "0214",
+"art": "0214",
+"name": "Valentine's Day",
+"short": "Valentine's Day",
+"near": "flowers",
+"walls": [
+"FFF1EE",
+"FBF6EA",
+"F6F1E5",
+"FBE9E5"
+],
+"ink": "6E1B2A"
+},
+{
+"id": "0215",
+"art": "0215",
+"name": "Gumdrop Day",
+"short": "Gumdrop Day",
+"near": "candy shop",
+"walls": [
+"FFF9FA",
+"FBF6EA",
+"F6F5EC",
+"F6EEEE"
+],
+"ink": "44315B"
+},
+{
+"id": "0216",
+"art": "0216",
+"name": "Do a Grouch a Favor Day",
+"short": "Do a Grouch a Favor Day",
+"near": "coffee to share",
+"walls": [
+"FFFAE5",
+"FBF6EA",
+"F6F5E1",
+"F5F1DE"
+],
+"ink": "583122"
+},
+{
+"id": "0217",
+"art": "0217",
+"name": "Random Acts of Kindness Day",
+"short": "Kindness Day",
+"near": "flower shop",
+"walls": [
+"FFF7F7",
+"FBF6EA",
+"F6F4EA",
+"F9EEEC"
+],
+"ink": "2C3F30"
+},
+{
+"id": "0218",
+"art": "0218",
+"name": "Pluto Day",
+"short": "Pluto Day",
+"near": "planetarium",
+"walls": [
+"F2EFF8",
+"FBF6EA",
+"F6F0EA",
+"EBE8EE"
+],
+"ink": "32366A"
+},
+{
+"id": "0219",
+"art": "0219",
+"name": "Chocolate Mint Day",
+"short": "Chocolate Mint Day",
+"near": "chocolate shop",
+"walls": [
+"F4FCF0",
+"FBF6EA",
+"F6F6E6",
+"ECF3E7"
+],
+"ink": "4A2E28"
+},
+{
+"id": "0220",
+"art": "0220",
+"name": "Love Your Pet Day",
+"short": "Love Your Pet Day",
+"near": "dog park",
+"walls": [
+"FFF7E8",
+"FBF6EA",
+"F6F4E2",
+"F7F0E1"
+],
+"ink": "1E3D50"
+},
+{
+"id": "0221",
+"art": "0221",
+"name": "Sticky Bun Day",
+"short": "Sticky Bun Day",
+"near": "bakery",
+"walls": [
+"FFF4E1",
+"FBF6EA",
+"F6F2DF",
+"FAEDDC"
+],
+"ink": "52313E"
+},
+{
+"id": "0222",
+"art": "0222",
+"name": "Margarita Day",
+"short": "Margarita Day",
+"near": "margaritas",
+"walls": [
+"F8FEE8",
+"FBF6EA",
+"F6F6E2",
+"EFF5DF"
+],
+"ink": "5C301A"
+},
+{
+"id": "0223",
+"art": "0223",
+"name": "Banana Bread Day",
+"short": "Banana Bread Day",
+"near": "bakery",
+"walls": [
+"FFFBDF",
+"FBF6EA",
+"F6F6DE",
+"FAF2DA"
+],
+"ink": "2F3F35"
+},
+{
+"id": "0224",
+"art": "0224",
+"name": "Tortilla Chip Day",
+"short": "Tortilla Chip Day",
+"near": "tacos",
+"walls": [
+"FFF6DD",
+"FBF6EA",
+"F6F3DD",
+"FBEFD8"
+],
+"ink": "16403E"
+},
+{
+"id": "0225",
+"art": "0225",
+"name": "Chili Day",
+"short": "Chili Day",
+"near": "chili",
+"walls": [
+"FFF3E3",
+"FBF6EA",
+"F6F2E0",
+"FAEBDB"
+],
+"ink": "23413A"
+},
+{
+"id": "0226",
+"art": "0226",
+"name": "Tell a Fairy Tale Day",
+"short": "Tell a Fairy Tale Day",
+"near": "castles",
+"walls": [
+"FCF5FC",
+"FBF6EA",
+"F6F3ED",
+"F2ECF0"
+],
+"ink": "43355B"
+},
+{
+"id": "0227",
+"art": "0227",
+"name": "Polar Bear Day",
+"short": "Polar Bear Day",
+"near": "zoo",
+"walls": [
+"EEF7FA",
+"FBF6EA",
+"F4F4EC",
+"E7EFF0"
+],
+"ink": "223C55"
+},
+{
+"id": "0228",
+"art": "0228",
+"name": "Tooth Fairy Day",
+"short": "Tooth Fairy Day",
+"near": "toy store",
+"walls": [
+"FEF6FD",
+"FBF6EA",
+"F6F3ED",
+"F4EEF1"
+],
+"ink": "423458"
+},
+{
+"id": "0301",
+"art": "0301",
+"name": "Peanut Butter Lover's Day",
+"short": "Peanut Butter Lover's Day",
+"near": "sandwich shop",
+"walls": [
+"FFF7DF",
+"FBF6EA",
+"F6F4DE",
+"FBF0DC"
+],
+"ink": "1F3E46"
+},
+{
+"id": "0302",
+"art": "0302",
+"name": "Banana Cream Pie Day",
+"short": "Banana Cream Pie Day",
+"near": "pie shop",
+"walls": [
+"FFFCE1",
+"FBF6EA",
+"F6F6DF",
+"FBF4DB"
+],
+"ink": "244031"
+},
+{
+"id": "0303",
+"art": "0303",
+"name": "Mulled Wine Day",
+"short": "Mulled Wine Day",
+"near": "wine bar",
+"walls": [
+"FFF1E9",
+"FBF6EA",
+"F6F1E3",
+"F9EAE1"
+],
+"ink": "662532"
+},
+{
+"id": "0304",
+"art": "0304",
+"name": "Sons Day",
+"short": "Sons Day",
+"near": "playground",
+"walls": [
+"F6FAFB",
+"FBF6EA",
+"F6F6EC",
+"EDF1F0"
+],
+"ink": "543416"
+},
+{
+"id": "0305",
+"art": "0305",
+"name": "Cheese Doodle Day",
+"short": "Cheese Doodle Day",
+"near": "snacks",
+"walls": [
+"FFF6DD",
+"FBF6EA",
+"F6F3DC",
+"FBEFD8"
+],
+"ink": "283C5B"
+},
+{
+"id": "0306",
+"art": "0306",
+"name": "Frozen Food Day",
+"short": "Frozen Food Day",
+"near": "grocery store",
+"walls": [
+"F0FBFB",
+"FBF6EA",
+"F6F6EC",
+"E9F1F0"
+],
+"ink": "5F2A2F"
+},
+{
+"id": "0307",
+"art": "0307",
+"name": "Cereal Day",
+"short": "Cereal Day",
+"near": "breakfast",
+"walls": [
+"FAFCFC",
+"FBF6EA",
+"F6F6ED",
+"EFF2F0"
+],
+"ink": "5B2F1D"
+},
+{
+"id": "0308",
+"art": "0308",
+"name": "Proofreading Day",
+"short": "Proofreading Day",
+"near": "bookstore",
+"walls": [
+"FFF9E9",
+"FBF6EA",
+"F6F5E3",
+"F7F0E1"
+],
+"ink": "2F3A4F"
+},
+{
+"id": "0309",
+"art": "0309",
+"name": "Meatball Day",
+"short": "Meatball Day",
+"near": "italian restaurant",
+"walls": [
+"FFF6E4",
+"FBF6EA",
+"F6F4E0",
+"FBEFDE"
+],
+"ink": "273F29"
+},
+{
+"id": "0310",
+"art": "0310",
+"name": "Pack Your Lunch Day",
+"short": "Pack Your Lunch Day",
+"near": "picnic",
+"walls": [
+"F9FCF2",
+"FBF6EA",
+"F6F6E8",
+"F1F3E9"
+],
+"ink": "1F3F46"
+},
+{
+"id": "0311",
+"art": "0311",
+"name": "Plumbing Day",
+"short": "Plumbing Day",
+"near": "hardware store",
+"walls": [
+"F2F9F8",
+"FBF6EA",
+"F6F5EB",
+"EBF0EE"
+],
+"ink": "58321E"
+},
+{
+"id": "0312",
+"art": "0312",
+"name": "Plant a Flower Day",
+"short": "Plant a Flower Day",
+"near": "garden center",
+"walls": [
+"FEFDE5",
+"FBF6EA",
+"F6F6E1",
+"F5F5DF"
+],
+"ink": "5C2E1E"
+},
+{
+"id": "0313",
+"art": "0313",
+"name": "Jewel Day",
+"short": "Jewel Day",
+"near": "jewelry store",
+"walls": [
+"FEF5FB",
+"FBF6EA",
+"F6F3EC",
+"F3ECEF"
+],
+"ink": "3E336B"
+},
+{
+"id": "0314",
+"art": "0314",
+"name": "Pi Day",
+"short": "Pi Day",
+"near": "pie shop",
+"walls": [
+"FFF6F7",
+"FBF6EA",
+"F6F3EA",
+"F5EDEC"
+],
+"ink": "263A5B"
+},
+{
+"id": "0315",
+"art": "0315",
+"name": "Napping Day",
+"short": "Napping Day",
+"near": "hammock",
+"walls": [
+"F6F5FA",
+"FBF6EA",
+"F6F3EC",
+"EDEDEF"
+],
+"ink": "32395A"
+},
+{
+"id": "0316",
+"art": "0316",
+"name": "Panda Day",
+"short": "Panda Day",
+"near": "zoo",
+"walls": [
+"FAFDEB",
+"FBF6EA",
+"F6F6E4",
+"F2F4E3"
+],
+"ink": "2B3E30"
+},
+{
+"id": "0317",
+"art": "0317",
+"name": "St. Patrick's Day",
+"short": "St. Patrick's Day",
+"near": "irish pub",
+"walls": [
+"F6FCE7",
+"FBF6EA",
+"F6F6E2",
+"EEF4DF"
+],
+"ink": "513511"
+},
+{
+"id": "0318",
+"art": "0318",
+"name": "Sloppy Joe Day",
+"short": "Sloppy Joe Day",
+"near": "burgers",
+"walls": [
+"FFF3DF",
+"FBF6EA",
+"F6F2DE",
+"FBEDDA"
+],
+"ink": "66241B"
+},
+{
+"id": "0319",
+"art": "0319",
+"name": "Poultry Day",
+"short": "Poultry Day",
+"near": "farm",
+"walls": [
+"FFFAE5",
+"FBF6EA",
+"F6F5E1",
+"F9F2E0"
+],
+"ink": "612A1F"
+},
+{
+"id": "0320",
+"art": "0320",
+"name": "Ravioli Day",
+"short": "Ravioli Day",
+"near": "italian restaurant",
+"walls": [
+"FFF9E1",
+"FBF6EA",
+"F6F5DF",
+"FAF1DC"
+],
+"ink": "273F2F"
+},
+{
+"id": "0321",
+"art": "0321",
+"name": "Fragrance Day",
+"short": "Fragrance Day",
+"near": "perfume",
+"walls": [
+"FFF5F6",
+"FBF6EA",
+"F6F3E9",
+"FAECEB"
+],
+"ink": "4B3152"
+},
+{
+"id": "0322",
+"art": "0322",
+"name": "Goof Off Day",
+"short": "Goof Off Day",
+"near": "arcade",
+"walls": [
+"F8FAFD",
+"FBF6EA",
+"F6F6ED",
+"EEF1F1"
+],
+"ink": "632622"
+},
+{
+"id": "0323",
+"art": "0323",
+"name": "Puppy Day",
+"short": "Puppy Day",
+"near": "dog park",
+"walls": [
+"FFF7E6",
+"FBF6EA",
+"F6F4E1",
+"F6EFDE"
+],
+"ink": "243E4D"
+},
+{
+"id": "0324",
+"art": "0324",
+"name": "Cheesesteak Day",
+"short": "Cheesesteak Day",
+"near": "sandwich shop",
+"walls": [
+"FFF5DD",
+"FBF6EA",
+"F6F3DD",
+"FAEED7"
+],
+"ink": "2B3C53"
+},
+{
+"id": "0325",
+"art": "0325",
+"name": "Tolkien Reading Day",
+"short": "Tolkien Reading Day",
+"near": "bookstore",
+"walls": [
+"FFF5DF",
+"FBF6EA",
+"F6F3DE",
+"F6EFDB"
+],
+"ink": "2C3E30"
+},
+{
+"id": "0326",
+"art": "0326",
+"name": "Spinach Day",
+"short": "Spinach Day",
+"near": "farmers market",
+"walls": [
+"FCFDE8",
+"FBF6EA",
+"F6F6E2",
+"F3F4E0"
+],
+"ink": "4B3055"
+},
+{
+"id": "0327",
+"art": "0327",
+"name": "Whiskey Day",
+"short": "Whiskey Day",
+"near": "whiskey bar",
+"walls": [
+"FFF3DF",
+"FBF6EA",
+"F6F2DE",
+"F8ECD9"
+],
+"ink": "543122"
+},
+{
+"id": "0328",
+"art": "0328",
+"name": "Something on a Stick Day",
+"short": "Something on a Stick Day",
+"near": "food truck",
+"walls": [
+"FFF8DC",
+"FBF6EA",
+"F6F4DC",
+"FBF0D7"
+],
+"ink": "63271D"
+},
+{
+"id": "0329",
+"art": "0329",
+"name": "World Piano Day",
+"short": "World Piano Day",
+"near": "piano bar",
+"walls": [
+"FCF3EE",
+"FBF6EA",
+"F6F2E5",
+"F3EBE5"
+],
+"ink": "69232F"
+},
+{
+"id": "0330",
+"art": "0330",
+"name": "Virtual Vacation Day",
+"short": "Virtual Vacation Day",
+"near": "beach",
+"walls": [
+"EFFCF9",
+"FBF6EA",
+"F6F6EB",
+"E8F3EE"
+],
+"ink": "5A301D"
+},
+{
+"id": "0331",
+"art": "0331",
+"name": "Tater Day",
+"short": "Tater Day",
+"near": "french fries",
+"walls": [
+"FFF8E3",
+"FBF6EA",
+"F6F4E0",
+"F8F0DC"
+],
+"ink": "323F24"
+}
+]
