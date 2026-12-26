@@ -1,35 +1,41 @@
-# Builds the app and the widget on a Mac, unsigned, to catch mistakes. By Janelle Ghanem (janelle.builds, github.com/ghanemja). MIT License.
-name: Build the app
+# Builds the app and the widget on a Mac, then taps through them in the simulator. By Janelle Ghanem (janelle.builds, github.com/ghanemja). MIT License.
+name: Test the app
 on:
   push:
     paths: ["app/**", ".github/workflows/app.yml"]
   workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  group: app-${{ github.ref }}-${{ github.sha }}
 jobs:
-  build:
+  test:
     runs-on: macos-26
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: iphone, device: "iPhone 17 Pro Max", only: "" }
+          - { name: ipad, device: "iPad Pro 13-inch", only: "-only-testing:AppTests/AppTests/test1App" }
     defaults:
       run:
         working-directory: app
     steps:
       - uses: actions/checkout@v4
-      - run: xcodebuild -version
-      - run: xcodebuild -project NationalWhatDay.xcodeproj -scheme NationalWhatDay -destination 'generic/platform=iOS Simulator' -derivedDataPath build CODE_SIGNING_ALLOWED=NO build 2>&1 | tee build.log | grep -E "error|warning|BUILD" ; tail -40 build.log; grep -q "BUILD SUCCEEDED" build.log
-      - name: Run it in the simulator and take pictures
+      - name: Test
         run: |
-          id=$(xcrun simctl list devices available | grep -E "iPhone 17 Pro Max|iPhone 16 Pro Max" | head -1 | grep -oE "[0-9A-F-]{36}")
+          id=$(xcrun simctl list devices available | grep -F "${{ matrix.device }}" | head -1 | grep -oE "[0-9A-F]{8}-[0-9A-F-]{27}")
           xcrun simctl boot "$id"; xcrun simctl bootstatus "$id" -b > /dev/null
           xcrun simctl status_bar "$id" override --time 9:41 --batteryState charged --batteryLevel 100
-          xcrun simctl install "$id" build/Build/Products/Debug-iphonesimulator/NationalWhatDay.app
-          mkdir shots
-          app=builds.janelle.nationalwhatday
-          shot() { sleep "$2"; xcrun simctl io "$id" screenshot "shots/$1.png"; xcrun simctl terminate "$id" $app; }
-          xcrun simctl launch "$id" $app; shot 1-today 12
-          SIMCTL_CHILD_SCREEN=wall/0113 SIMCTL_CHILD_POP=1 xcrun simctl launch "$id" $app; shot 2-confetti 4
-          SIMCTL_CHILD_SCREEN=door/0113 xcrun simctl launch "$id" $app; shot 3-open 5
-          SIMCTL_CHILD_SCREEN=wish/0113 xcrun simctl launch "$id" $app; shot 4-wish 6
+          set +e
+          xcodebuild test -project NationalWhatDay.xcodeproj -scheme NationalWhatDay -destination "id=$id" ${{ matrix.only }} > build.log 2>&1
+          code=$?
+          grep -E "error:|\.swift:.*warning:|Test [Cc]ase|BUILD|TEST" build.log | sort -u; tail -15 build.log; exit $code
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
-          name: screenshots
-          path: app/shots
+          name: shots-${{ matrix.name }}
+          path: |
+            /tmp/shots
+            app/build.log

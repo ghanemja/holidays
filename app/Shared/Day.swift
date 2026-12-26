@@ -54,7 +54,9 @@ enum Look: Int, CaseIterable {
     case sculpted, engraved, embroidered, watercolor
     var folder: String { String(describing: self) }
     var title: String { folder.capitalized }
-    var next: Look { Look(rawValue: (rawValue + 1) % Look.allCases.count) ?? .embroidered }
+    /// The looks whose art is in this build. The small test download has only one.
+    static let ready = allCases.filter { FileManager.default.fileExists(atPath: Art.folder.appending(path: $0.folder).path) }
+    var next: Look { Look.ready.firstIndex(of: self).map { Look.ready[($0 + 1) % Look.ready.count] } ?? .embroidered }
 }
 
 /// The app carries the art once. The widget sits inside the app, so it reads the same folder.
