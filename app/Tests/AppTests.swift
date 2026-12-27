@@ -45,7 +45,18 @@ final class AppTests: XCTestCase {
         tap(app.buttons["Send it"], "Send it"); sleep(4); picture("app-5-share")
         app.terminate(); app.launch()
         tap(app.buttons["All doors"], "All doors again")
-        tap(app.buttons.matching(NSPredicate(format: "label CONTAINS 'Rubber Ducky Day'")).firstMatch, "Rubber Ducky Day again"); sleep(1)
+        // In and out of the wall, 6 times. One tap can miss while a slow simulator still draws the zoom, but a second one must always land.
+        let duck = app.buttons.matching(NSPredicate(format: "label CONTAINS 'Rubber Ducky Day'")).firstMatch
+        var taps: [Int] = []
+        for round in 1...6 {
+            if round > 1 { tap(app.buttons["All doors"], "All doors, round \(round)") }
+            sleep(UInt32(round % 3))
+            var n = 0
+            repeat { n += 1; tap(duck, "Rubber Ducky Day, round \(round)") } while !app.buttons["Nearby"].waitForExistence(timeout: 6) && n < 3
+            taps.append(n)
+            XCTAssert(app.buttons["Nearby"].exists && n < 3, "The wall is stuck in round \(round)")
+        }
+        try? "taps needed: \(taps)".write(toFile: "/tmp/shots/listed-taps.txt", atomically: true, encoding: .utf8)
         tap(app.buttons["Nearby"], "Nearby")
         XCTAssert(XCUIApplication(bundleIdentifier: "com.apple.Maps").wait(for: .runningForeground, timeout: 20), "Maps did not open")
         picture("app-6-maps"); app.activate()
