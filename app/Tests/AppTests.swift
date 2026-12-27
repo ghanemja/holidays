@@ -65,6 +65,24 @@ final class AppTests: XCTestCase {
         sleep(3); picture("app-7-deals")
     }
 
+    /// The first tap on a wall that has just opened must count, each time that the app starts.
+    func test0FirstTapOnTheWall() {
+        try? FileManager.default.createDirectory(atPath: "/tmp/shots", withIntermediateDirectories: true)
+        var landed: [Bool] = []
+        for round in 1...8 {
+            app.launch()
+            tap(app.buttons["All doors"], "All doors, start \(round)"); sleep(1)
+            let (now, then) = app.buttons["Close all"].exists ? ("Close all", "Pop the confetti") : ("Pop the confetti", "Close all")
+            tap(app.buttons[now], now)
+            landed.append(app.buttons[then].waitForExistence(timeout: 6))
+            app.terminate()
+        }
+        try? "first taps: \(landed)".write(toFile: "/tmp/shots/listed-first.txt", atomically: true, encoding: .utf8)
+        XCTAssert(!landed.contains(false), "A first tap was lost: \(landed)")
+        app.launch(); tap(app.buttons["All doors"], "All doors at the end")
+        if app.buttons["Close all"].waitForExistence(timeout: 3) { app.buttons["Close all"].tap() }
+    }
+
     /// Adds one size from the widget gallery. `swipes` is how many pages along that size is.
     func add(_ size: String, swipes: Int) -> Bool {
         XCUIDevice.shared.press(.home); sleep(1); XCUIDevice.shared.press(.home); sleep(2)

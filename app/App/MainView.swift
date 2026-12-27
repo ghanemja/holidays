@@ -34,6 +34,7 @@ struct MainView: View {
         .animation(still ? nil : .easeInOut(duration: 0.35), value: at)
         .sheet(item: $wish) { WishSheet(day: $0, look: look) }
         .onOpenURL(perform: follow)
+        .task(id: look) { await Sheet.prepare(look) }
         #if DEBUG
         .task {   // for the build test: SCREEN=wall/0113 opens that screen, with POP=1 every door opens too
             let test = ProcessInfo.processInfo.environment

@@ -17,7 +17,7 @@ jobs:
       matrix:
         include:
           - { name: iphone, device: "iPhone 17 Pro Max", only: "" }
-          - { name: ipad, device: "iPad Pro 13-inch", only: "-only-testing:AppTests/AppTests/test1App" }
+          - { name: ipad, device: "iPad Pro 13-inch", only: "-only-testing:AppTests/AppTests/test0FirstTapOnTheWall -only-testing:AppTests/AppTests/test1App" }
     defaults:
       run:
         working-directory: app
