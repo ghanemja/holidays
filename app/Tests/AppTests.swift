@@ -69,6 +69,14 @@ final class AppTests: XCTestCase {
         guard tap(search, "The gallery's search") else { tree("tree-gallery-\(size)"); picture("fail-gallery-\(size)"); return false }
         search.typeText("What Day"); sleep(3); picture("gallery-\(size)")
         let row = home.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH 'What Day?' AND elementType != %d", XCUIElement.ElementType.icon.rawValue)).firstMatch
+        // A new simulator can take a while to list a widget that was just installed. Search again, and note how long it took.
+        let start = Date()
+        for _ in 0..<12 where !row.waitForExistence(timeout: 5) {
+            if home.buttons["Clear text"].exists { home.buttons["Clear text"].tap() } else { search.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: 8)) }
+            search.typeText("What Day")
+        }
+        try? "\(row.exists) after \(Int(Date().timeIntervalSince(start))) s".write(toFile: "/tmp/shots/listed-\(size).txt", atomically: true, encoding: .utf8)
+        picture("gallery-\(size)")
         guard tap(row, "What Day? in the gallery") else { tree("tree-row-\(size)"); return false }
         sleep(3)
         for _ in 0..<swipes { home.swipeLeft(); sleep(1) }

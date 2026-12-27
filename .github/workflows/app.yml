@@ -31,7 +31,10 @@ jobs:
           set +e
           xcodebuild test -project NationalWhatDay.xcodeproj -scheme NationalWhatDay -destination "id=$id" ${{ matrix.only }} > build.log 2>&1
           code=$?
-          grep -E "error:|\.swift:.*warning:|Test [Cc]ase|BUILD|TEST" build.log | sort -u; tail -15 build.log; exit $code
+          grep -E "error:|\.swift:.*warning:|Test [Cc]ase|BUILD|TEST" build.log | sort -u; tail -15 build.log
+          mkdir -p /tmp/shots; cp ~/Library/Logs/DiagnosticReports/*{DoorWidget,NationalWhatDay}* /tmp/shots/ 2>/dev/null
+          xcrun simctl spawn "$id" log show --last 25m --style compact --predicate '(process == "DoorWidget") OR (process == "chronod" AND eventMessage CONTAINS "nationalwhatday")' 2>/dev/null | head -4000 > /tmp/shots/widget-log.txt
+          cat /tmp/shots/listed-*.txt 2>/dev/null; exit $code
       - uses: actions/upload-artifact@v4
         if: always()
         with:
