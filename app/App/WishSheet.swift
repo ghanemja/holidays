@@ -7,13 +7,13 @@ struct WishSheet: View {
     var body: some View {
         VStack(spacing: 18) {
             DoorArt(day: day, look: look, open: true, place: .page, size: CGSize(width: 220, height: 230)).clipShape(.rect(cornerRadius: 18))
-            Text(day.greeting).font(.title.bold()).multilineTextAlignment(.center)
+            Text(day.greeting).font(.brand(28, .bold, like: .title)).multilineTextAlignment(.center)
             ShareLink(item: day.wishURL(look), message: Text("\(day.greeting) I left you a little surprise behind this door.")) {
-                Text("Send it").font(.headline).foregroundStyle(day.wall(look)).frame(width: 190, height: 48).background(day.inkColor(look), in: .capsule)
+                Text("Send it").font(.brand(17, .semibold)).foregroundStyle(day.wall(look)).frame(width: 190, height: 48).background(day.inkColor(look), in: .capsule)
             }
         }
         .padding(24).frame(maxWidth: .infinity, maxHeight: .infinity)
-        .fontDesign(.serif).foregroundStyle(day.inkColor(look))
+        .foregroundStyle(day.inkColor(look))
         .presentationBackground(day.wall(look)).presentationDetents([.height(440)]).presentationDragIndicator(.visible)
     }
 }

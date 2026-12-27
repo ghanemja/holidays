@@ -93,8 +93,8 @@ private struct HomeDoor: View {
             brush(40, 40, k); allDoors(270, 40, k)
         }
     }
-    private func word(_ text: String, _ size: CGFloat, _ x: CGFloat, _ y: CGFloat, _ w: CGFloat, _ h: CGFloat, _ k: CGFloat, _ weight: Font.Weight = .semibold) -> some View {
-        Text(text).font(.system(size: size * k, weight: weight, design: .serif)).foregroundStyle(ink).lineLimit(1).minimumScaleFactor(0.65)
+    private func word(_ text: String, _ size: CGFloat, _ x: CGFloat, _ y: CGFloat, _ w: CGFloat, _ h: CGFloat, _ k: CGFloat, _ cut: Font.Cut = .semibold) -> some View {
+        Text(text).font(.brandFixed(size * k, cut)).foregroundStyle(ink).lineLimit(1).minimumScaleFactor(0.65)
             .frame(width: w * k, height: h * k).offset(x: x * k, y: y * k).allowsHitTesting(false)
     }
     private func chip(_ icon: String, _ label: String, _ k: CGFloat) -> some View {
@@ -102,7 +102,7 @@ private struct HomeDoor: View {
             .frame(width: 32 * k, height: 32 * k).background(wall.mix(with: ink, by: 0.12), in: .circle).accessibilityLabel(label)
     }
     private func pill(_ text: String, _ w: CGFloat, _ font: CGFloat, _ k: CGFloat) -> some View {
-        Text(text).font(.system(size: font * k, weight: .semibold, design: .serif)).foregroundStyle(wall).lineLimit(1)
+        Text(text).font(.brandFixed(font * k, .semibold)).foregroundStyle(wall).lineLimit(1)
             .frame(width: w * k, height: 32 * k).background(ink, in: .capsule)
     }
     @ViewBuilder private func row(middle: CGFloat, y: CGFloat, width: CGFloat, gap: CGFloat, font: CGFloat, _ k: CGFloat) -> some View {

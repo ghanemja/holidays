@@ -27,7 +27,7 @@ struct MainView: View {
             else if far { allDoors(geo.size).transition(.opacity) }
             else { oneDoor(geo.size).transition(.opacity) }
         }
-        .fontDesign(.serif).foregroundStyle(ink)
+        .foregroundStyle(ink)
         .background(wall.ignoresSafeArea())
         .safeAreaInset(edge: .bottom, alignment: .trailing) { ProducerTag().padding(.trailing, 14) }
         .overlay { if let popped { Confetti(start: popped).id(popped) } }
@@ -64,12 +64,12 @@ struct MainView: View {
     private var words: some View {
         let day = days[at]
         return VStack(spacing: 6) {
-            Text(day.next().formatted(.dateTime.weekday(.wide).month(.wide).day())).font(.body)
-            Text(isOpen ? day.name : "What's behind it?").font(.title.bold()).lineLimit(1).minimumScaleFactor(0.6)
+            Text(day.next().formatted(.dateTime.weekday(.wide).month(.wide).day())).font(.brand(17))
+            Text(isOpen ? day.name : "What's behind it?").font(.brand(28, .bold, like: .title)).lineLimit(1).minimumScaleFactor(0.6)
             HStack(spacing: 14) {
                 round("chevron.left", "Day before") { step(-1) }
                 Button { isOpen ? (wish = day) : tap() } label: {
-                    Text(isOpen ? "Send a wish" : "Open").font(.headline).foregroundStyle(wall).frame(width: 160, height: 46).background(ink, in: .capsule)
+                    Text(isOpen ? "Send a wish" : "Open").font(.brand(17, .semibold)).foregroundStyle(wall).frame(width: 160, height: 46).background(ink, in: .capsule)
                 }
                 round("chevron.right", "Next day") { step(1) }
             }
@@ -90,7 +90,7 @@ struct MainView: View {
     }
     private func tool(_ icon: String, _ label: String, _ action: @escaping () -> Void) -> some View {
         Button(action: action) {
-            VStack(spacing: 4) { Image(systemName: icon).font(.title3).frame(height: 24); Text(label).font(.footnote.weight(.semibold)).lineLimit(1).fixedSize() }
+            VStack(spacing: 4) { Image(systemName: icon).font(.title3).frame(height: 24); Text(label).font(.brand(13, .semibold, like: .footnote)).lineLimit(1).fixedSize() }
                 .frame(minWidth: 72, minHeight: 50).contentShape(.rect)
         }
     }
@@ -101,11 +101,11 @@ struct MainView: View {
         let columns = bestColumns(room, gap), rows = Int((Double(days.count) / Double(columns)).rounded(.up))
         let side = tile(room, columns, rows, gap)
         VStack(spacing: 10) {
-            Text("National What Day?").font(.title.bold())
+            Text("National What Day?").font(.brand(28, .bold, like: .title))
             HStack(spacing: 8) {
-                bar(allOpen ? "Close all" : "Pop the confetti", filled: true, wave)
-                bar(look.title, filled: false, changeLook)
-                bar("Today", filled: false) { at = 0; zoom(false) }
+                bar(allOpen ? "Close all" : "Pop the confetti", widest: "Pop the confetti", filled: true, wave)
+                bar(look.title, widest: "Embroidered", filled: false, changeLook)
+                bar("Today", widest: "Today", filled: false) { at = 0; zoom(false) }
             }
             VStack(spacing: gap) {
                 ForEach(0..<rows, id: \.self) { row in
@@ -125,9 +125,10 @@ struct MainView: View {
         }
         .buttonStyle(.plain).frame(maxWidth: .infinity).padding(.top, 6)
     }
-    private func bar(_ label: String, filled: Bool, _ action: @escaping () -> Void) -> some View {
+    private func bar(_ label: String, widest: String, filled: Bool, _ action: @escaping () -> Void) -> some View {
         Button(action: action) {
-            Text(label).font(.callout.weight(.semibold)).lineLimit(1).minimumScaleFactor(0.8).foregroundStyle(filled ? wall : ink)
+            // as wide as its longest word, so that the row stays still when the word changes
+            Text(widest).hidden().overlay { Text(label).fixedSize() }.font(.brand(16, .semibold, like: .callout)).lineLimit(1).foregroundStyle(filled ? wall : ink)
                 .padding(.horizontal, 13).frame(height: 44).background(filled ? ink : ink.opacity(0.12), in: .capsule)
         }
     }
